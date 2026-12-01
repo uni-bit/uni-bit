@@ -1,0 +1,31 @@
+name: Contribution Maze
+
+on:
+  schedule:
+    - cron: "0 15 * * *" # 毎日 0:00 JST
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/maze.mjs]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/maze.mjs ${{ github.repository_owner }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/maze-*.svg
+          git diff --cached --quiet || git commit -m "chore: regenerate contribution maze"
+          git push
