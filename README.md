@@ -10,8 +10,8 @@
 <table>
 <tr>
 <td width="50%" valign="top">
-<a href="https://github.com/uni-bit/tripleA-like-app"><b>tripleA-like-app</b></a><br>
-Webcam で手を追いかける 10 万粒子のビジュアライザー<br>
+<a href="https://github.com/uni-bit/tripleA-like-app"><b>手の動きで10万粒子を操る</b></a><br>
+Webカメラで手を認識するビジュアライザー<br>
 <code>C++</code>
 </td>
 <td width="50%" valign="top">

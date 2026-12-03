@@ -1080,11 +1080,6 @@ const PLAN = [
   [21.2, 21.6, "sit", 1, MAT],
   [21.6, 24, "sleep", 1, MAT],
 ];
-const STATUS = [
-  [0, 5.6, "zzz… おうちの前でねてる"], [5.6, 7, "おはよう、のびー"], [7, 8.1, "朝ごはん"], [8.1, 10, "畑のみまわり"],
-  [10, 12.6, "ちょうちょを追いかける"], [12.6, 15.2, "木かげでお昼寝"], [15.2, 16.2, "おさんぽ"], [16.2, 17.3, "毛づくろい"],
-  [17.3, 18.7, "夕日をながめる"], [18.7, 21.2, "おうちに帰る"], [21.2, 24, "おやすみ"],
-];
 function catLayer() {
   const pos = [];
   for (const [a, b, , , p0, p1] of PLAN) { pos.push([a, ...p0]); pos.push([b, ...(p1 || p0)]); }
@@ -1135,8 +1130,6 @@ for (let d = 0; d <= 9; d++) {
 function timeBar() {
   const y0 = SCENE_H, BS = 4;
   const L = 120, R = 776, TY = y0 + 40;
-  const jp = `font-family="'Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Meiryo','Noto Sans JP',sans-serif"`;
-  const mono = `font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace"`;
   let s = `<rect y="${y0}" width="${W}" height="${BAR_H}" fill="#1d1a2c"/><rect y="${y0}" width="${W}" height="4" fill="#120f1d"/><rect y="${y0 + 4}" width="${W}" height="4" fill="#2b2640"/>`;
   // 時計（ドット数字）
   let clock = "";
@@ -1148,9 +1141,6 @@ function timeBar() {
   }
   clock += `<rect x="10" y="1" width="1" height="1" fill="#f6ead2"/><rect x="10" y="4" width="1" height="1" fill="#f6ead2"/>` + at("d0", 12) + at("d0", 17);
   s += `<g transform="translate(16 ${y0 + 20}) scale(${BS})" shape-rendering="crispEdges">${clock}</g>`;
-  // 状態テキスト
-  for (const [a, b, t] of STATUS) s += `<text x="${L}" y="${y0 + 30}" ${jp} font-size="19" font-weight="700" fill="#f6ead2" opacity="0">${t}${showDuring([[a, b]])}</text>`;
-  s += `<text x="${R}" y="${y0 + 29}" text-anchor="end" ${mono} font-size="13" fill="#a29ac0">uni-bit's cat · one day in ${DUR}s</text>`;
   // トラック（その時刻の空の色）
   let track = "";
   const cw = (R - L) / 24;
