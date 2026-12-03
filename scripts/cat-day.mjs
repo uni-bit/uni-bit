@@ -1045,6 +1045,7 @@ function lights() {
    猫の一日
    ========================================================= */
 const MAT = [24, 68], BOWL_EAT = [41, 69];
+const CAT_NIGHT = 0.5; // 真夜中に色かぶりを打ち消す割合
 // [開始, 終了, ポーズ, 向き(1:右 -1:左), 始点, 終点]
 const PLAN = [
   [0, 5.6, "sleep", 1, MAT],
@@ -1148,8 +1149,8 @@ function timeBar() {
   clock += `<rect x="10" y="1" width="1" height="1" fill="#f6ead2"/><rect x="10" y="4" width="1" height="1" fill="#f6ead2"/>` + at("d0", 12) + at("d0", 17);
   s += `<g transform="translate(16 ${y0 + 20}) scale(${BS})" shape-rendering="crispEdges">${clock}</g>`;
   // 状態テキスト
-  for (const [a, b, t] of STATUS) s += `<text x="${L}" y="${y0 + 30}" ${jp} font-size="15" font-weight="700" fill="#f6ead2" opacity="0">${t}${showDuring([[a, b]])}</text>`;
-  s += `<text x="${R}" y="${y0 + 29}" text-anchor="end" ${mono} font-size="11" fill="#8a82a8">uni-bit's cat · one day in ${DUR}s</text>`;
+  for (const [a, b, t] of STATUS) s += `<text x="${L}" y="${y0 + 30}" ${jp} font-size="19" font-weight="700" fill="#f6ead2" opacity="0">${t}${showDuring([[a, b]])}</text>`;
+  s += `<text x="${R}" y="${y0 + 29}" text-anchor="end" ${mono} font-size="13" fill="#a29ac0">uni-bit's cat · one day in ${DUR}s</text>`;
   // トラック（その時刻の空の色）
   let track = "";
   const cw = (R - L) / 24;
@@ -1185,6 +1186,8 @@ const scene = [
   catLayer(),
   svgOf(FG),
   tints,
+  // 夜でも猫が背景に埋もれないよう、色かぶりの上にもう一度うすく重ねる
+  `<g opacity="0">${anim("opacity", NIGHT_A.map(([h, a]) => [h, fx((a / Math.max(...NIGHT_A.map((k) => k[1]))) * CAT_NIGHT)]))}${catLayer()}</g>`,
   smoke(),
   lights(),
   zzz(),

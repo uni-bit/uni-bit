@@ -3,14 +3,43 @@
 ## About Me
 
 スマホのセンサーやカメラを使って、触って遊べるものを作っています。
+展示作品や、開発講座向けの教材も公開しています。
 
 ## Works
 
-| | |
-|:--|:--|
-| **[tripleA-like-app](https://github.com/uni-bit/tripleA-like-app)**<br>Webcam で手を追いかける 10 万粒子のビジュアライザー | **[shibalab-particle-life](https://github.com/uni-bit/shibalab-particle-life)**<br>展示作品「破壊と創造」— Particle Life のデジタルアート |
-| **[TRACE_F](https://github.com/uni-bit/TRACE_F)**<br>芝浦祭の参加型展示のフロントエンド | **[shibalab-tilt-maze](https://github.com/uni-bit/shibalab-tilt-maze)**<br>スマホを傾けて遊ぶ 3D 迷路ゲーム |
-| **[Relativistic_Doppler_Effect](https://github.com/uni-bit/Relativistic_Doppler_Effect)**<br>相対論的ドップラー効果の可視化 | |
+<table>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/uni-bit/tripleA-like-app"><b>tripleA-like-app</b></a><br>
+Webcam で手を追いかける 10 万粒子のビジュアライザー<br>
+<code>C++</code>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/uni-bit/shibalab-particle-life"><b>shibalab-particle-life</b></a><br>
+展示作品「破壊と創造」— Particle Life のデジタルアート<br>
+<code>HTML</code>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<a href="https://github.com/uni-bit/TRACE_F"><b>TRACE_F</b></a><br>
+芝浦祭の参加型展示のフロントエンド<br>
+<code>TypeScript</code>
+</td>
+<td width="50%" valign="top">
+<a href="https://github.com/uni-bit/shibalab-tilt-maze"><b>shibalab-tilt-maze</b></a><br>
+スマホを傾けて遊ぶ 3D 迷路ゲーム<br>
+<code>JavaScript</code>
+</td>
+</tr>
+<tr>
+<td colspan="2" valign="top">
+<a href="https://github.com/uni-bit/Relativistic_Doppler_Effect"><b>Relativistic_Doppler_Effect</b></a><br>
+相対論的ドップラー効果の可視化<br>
+<code>HTML</code>
+</td>
+</tr>
+</table>
 
 ## Skills
 
