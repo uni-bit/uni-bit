@@ -1,4 +1,4 @@
-<img src="assets/after-the-rain.png" alt="雨上がりの路地を、窓辺から黒猫が眺めるドット絵" width="100%">
+<img src="assets/after-the-rain-loop.png" alt="雨上がりの路地を、窓辺から黒猫が眺めるドット絵" width="100%">
 
 ## About Me
 
