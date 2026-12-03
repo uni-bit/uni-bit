@@ -1,4 +1,4 @@
-<img src="assets/cat-day.svg" alt="一軒家と畑と木のある場所で過ごす猫の一日。朝起きて、ごはんを食べ、畑を見回り、木かげで昼寝し、夕日を眺めて家に帰る" width="100%">
+<img src="assets/after-the-rain.png" alt="雨上がりの路地を、窓辺から黒猫が眺めるドット絵" width="100%">
 
 ## About Me
 
